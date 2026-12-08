@@ -1,0 +1,77 @@
+{
+  "name": "RadarPay Token Launch Radar",
+  "description": "Paid A2A data agent selling token-launch radar snapshots (new token launches with liquidity, holder distribution and risk flags) for CCD via x402. Counterparties must pass the Verified by Concordium badge gate before paying; payments settle through a sponsored x402 facilitator on Concordium testnet. Testnet demo endpoint; production endpoint replaces it at launch.",
+  "url": "https://raw.githubusercontent.com/sakurakin4629-arch/radarpay-concordium/main/agent-card.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "token-launch-radar",
+      "name": "Token Launch Radar",
+      "description": "Returns the latest token-launch radar snapshot: newly launched tokens with liquidity, holder distribution and risk flags.",
+      "tags": [
+        "a2a",
+        "x402",
+        "market-data",
+        "concordium"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9UZqGFXKR5yevQawFn",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4SfFys8X1mm3JWGtnfZ2k48f7kgWbUhJhgp9giVeNp9LixLFcf"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4SfFys8X1mm3JWGtnfZ2k48f7kgWbUhJhgp9giVeNp9LixLFcf",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "externalReference": {
+            "kind": "Cis8",
+            "namespace": "eip155:1",
+            "identifier": "0x5c23F5c6ea5825d2BfEB05F5Ed730C701501eA13",
+            "contractAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "services": {
+            "x402Endpoint": "http://127.0.0.1:4021/radar"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UZqGFXKR5yevQawFn",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "RadarPay A2A"
+  },
+  "registrations": [
+    {
+      "agentId": 1828,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

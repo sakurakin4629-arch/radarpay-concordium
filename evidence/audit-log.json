@@ -1,0 +1,68 @@
+{
+  "head": "ecf48eb583bdf5ed895c6ea496a9d5fcb31978508bdbff13780bc6853ef52d1a",
+  "entries": [
+    {
+      "seq": 1,
+      "mandateId": "gate:badge:1828",
+      "event": "gate",
+      "detail": "pass=true network_binding=PASS is_active=PASS agent_wallet_match=PASS card_anchor_present=PASS card_hash_match=PASS card_extension_consistent=PASS check_badge_recorded=PASS",
+      "at": "2026-12-07T23:55:08.478Z",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2cf8355748d3667286dde23e32a94ec610fad5ba323721a494a5eac2074a9ac2"
+    },
+    {
+      "seq": 2,
+      "mandateId": "gate:badge:999999",
+      "event": "gate",
+      "detail": "pass=false failing=is_active,agent_wallet_match,card_anchor_present,card_hash_match",
+      "at": "2026-12-07T23:55:09.315Z",
+      "prevHash": "2cf8355748d3667286dde23e32a94ec610fad5ba323721a494a5eac2074a9ac2",
+      "hash": "b3af2edb639bbede55b402de53026aa250027eb02d7a7cdab6bd585be09e0c85"
+    },
+    {
+      "seq": 3,
+      "mandateId": "gate:network-binding",
+      "event": "gate",
+      "detail": "pass=true payment network=ccd:4221332d34e1694168c2a0c0b3fd0f27 registry network=ccd:4221332d34e1694168c2a0c0b3fd0f27 (testnet)",
+      "at": "2026-12-07T23:55:10.378Z",
+      "prevHash": "b3af2edb639bbede55b402de53026aa250027eb02d7a7cdab6bd585be09e0c85",
+      "hash": "9b33930122e8bcf5a248e8d62df057282bca6b59722457708203ff9c2487fa9d"
+    },
+    {
+      "seq": 4,
+      "mandateId": "mandate-1",
+      "event": "evaluated",
+      "detail": "resource=/radar payTo=4SfFys8X1mm3JWGtnfZ2k48f7kgWbUhJhgp9giVeNp9LixLFcf amountMicro=1000000 decision=ALLOW reasons=all policy checks passed",
+      "at": "2026-12-07T23:55:10.378Z",
+      "prevHash": "9b33930122e8bcf5a248e8d62df057282bca6b59722457708203ff9c2487fa9d",
+      "hash": "fbba8ac5ea861ac20fce66fdf32363b01f76fc2374d80b748105bdefff03264b"
+    },
+    {
+      "seq": 5,
+      "mandateId": "mandate-1",
+      "event": "settled",
+      "detail": "settlementTx=9132343a05a5bc77256c47bdaae4acdb906e45df43346a808c811926f16cb9ff amountMicro=1000000",
+      "at": "2026-12-07T23:55:17.223Z",
+      "prevHash": "fbba8ac5ea861ac20fce66fdf32363b01f76fc2374d80b748105bdefff03264b",
+      "hash": "5c292451f2d9e68986972ea603e12cb801be7dc1562a624ab2b25b782a7218d1"
+    },
+    {
+      "seq": 6,
+      "mandateId": "mandate-1",
+      "event": "delivered",
+      "detail": "resource=/radar settlementTx=9132343a05a5bc77256c47bdaae4acdb906e45df43346a808c811926f16cb9ff",
+      "at": "2026-12-07T23:55:17.223Z",
+      "prevHash": "5c292451f2d9e68986972ea603e12cb801be7dc1562a624ab2b25b782a7218d1",
+      "hash": "0c5186df8549bc7ad2a7b0e12869420209731f4bd3948b0e9216468aab9d8dac"
+    },
+    {
+      "seq": 7,
+      "mandateId": "mandate-2",
+      "event": "evaluated",
+      "detail": "resource=/radar/premium payTo=4SfFys8X1mm3JWGtnfZ2k48f7kgWbUhJhgp9giVeNp9LixLFcf amountMicro=3000000 decision=NEEDS_APPROVAL reasons=amount 3000000 exceeds auto-approve limit 2000000; human approval required",
+      "at": "2026-12-07T23:55:17.226Z",
+      "prevHash": "0c5186df8549bc7ad2a7b0e12869420209731f4bd3948b0e9216468aab9d8dac",
+      "hash": "ecf48eb583bdf5ed895c6ea496a9d5fcb31978508bdbff13780bc6853ef52d1a"
+    }
+  ]
+}

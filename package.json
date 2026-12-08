@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@x402/concordium": "^2.33.0",
+    "@x402/core": "~2.33.0",
+    "@x402/express": "^2.33.0",
+    "@x402/fetch": "^2.33.0",
+    "bip39": "^3.1.0",
+    "express": "^5.1.0",
+    "viem": "^2.39.0"
+  },
+  "description": "RadarPay A2A on Concordium: registry-verified, mandate-gated x402 agent payments (testnet)",
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT",
+  "name": "radarpay-concordium",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "register:agent": "tsx src/register-agent.ts",
+    "register:cis8": "tsx src/register-cis8.ts",
+    "setup": "tsx src/setup-accounts.ts",
+    "test:audit": "tsx src/audit-test.ts",
+    "anchor:audit": "tsx src/anchor-audit.ts"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
