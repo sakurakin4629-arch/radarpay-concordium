@@ -21,8 +21,8 @@ All of the following were executed on Concordium testnet (see `evidence/testnet-
 | Agent Card anchor (`setAgentURI`) | [`2baaa41f…e4`](https://testnet.ccdscan.io/transactions?dhash=2baaa41faced4029df480086042a10fbb3f420ebe4e957deede3797f9f0bd0e4) |
 | Payment wallet (`setAgentWallet`) | [`4e5b3be9…3`](https://testnet.ccdscan.io/transactions?dhash=4e5b3be9b3c92534203092cecdefb88dee796ff55f4c78ec07d3e9a715c16663) |
 | **x402 settlement (1 CCD, sponsored)** | [`561e846a…dc`](https://testnet.ccdscan.io/transactions?dhash=561e846ac6dcefba0315575d3755e57f150cb52565ac93846107fad3851569dc) |
-| x402 settlement, latest reproduced run (2026-12-08) | [`9132343a…ff`](https://testnet.ccdscan.io/transactions?dhash=9132343a05a5bc77256c47bdaae4acdb906e45df43346a808c811926f16cb9ff) |
-| Audit-chain head anchor (`setMetadata`, `audit_head_v1`) | [`3c7c1191…4d`](https://testnet.ccdscan.io/transactions?dhash=3c7c1191084aa5a52cd73f5b97eab97a2b22ec710493750e44736eb44905ef4d) |
+| x402 settlement, latest reproduced run (2026-12-09) | [`60cadb9b…f36`](https://testnet.ccdscan.io/transactions?dhash=60cadb9bfa22e1138689065b3544af88afd40e2b5678f17c3591da3035519f36) |
+| Audit-chain head anchor (`setMetadata`, `audit_head_v1`) | [`2bbc1d35…6b5`](https://testnet.ccdscan.io/transactions?dhash=2bbc1d35d5d230f32043beb38224210298323d3e6a16e36b8143ea7864d596b5) |
 
 The settlement transaction shows the buyer as sender with cost 0 and the facilitator as sponsor — the buyer paid exactly 1 CCD for the data and nothing for gas.
 
@@ -70,9 +70,9 @@ constrains the *buyer* — bounded autonomy for the paying agent:
   reordering, or deleting an entry (including a gate refusal) breaks
   verification (`src/audit-test.ts`, 13/13 checks). The reproduced run's
   exported log is committed at `evidence/audit-log.json` (7 entries,
-  head `ecf48eb5…d1a`) and recomputes from the file alone;
+  head `575ff926…d5f`) and recomputes from the file alone;
   that head is anchored in the agent token's registry metadata
-  (`audit_head_v1`, tx `3c7c1191…4d` above; read-back matches) so the
+  (`audit_head_v1`, tx `2bbc1d35…6b5` above; read-back matches) so the
   log can be checked against the chain — `src/anchor-audit.ts`
   reproduces the anchoring. Settlement itself is direct and non-custodial:
   native CCD moves buyer→seller in one finalized sponsored transaction,

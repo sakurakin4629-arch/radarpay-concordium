@@ -54,13 +54,14 @@ Balances (CCD, measured via node before/after):
 
 Policy outcomes in the same run: `/radar` (1 CCD) → mandate ALLOW → settled → delivered; `/radar/premium` (3 CCD) → NEEDS_APPROVAL → refused without signing.
 
-## Latest reproduced run (2026-12-08 08:55 JST)
+## Latest reproduced run (2026-12-09 05:28 JST, recorded demo run)
 
-- Settlement (1 CCD, sponsored): https://testnet.ccdscan.io/transactions?dhash=9132343a05a5bc77256c47bdaae4acdb906e45df43346a808c811926f16cb9ff
-- Badge gate all PASS (incl. network binding); bogus token 999999 refused; premium 3 CCD → NEEDS_APPROVAL; audit chain 7 entries verify=PASS (head ecf48eb5…d1a) — gate outcomes (seller PASS, bogus-token refusal, network-binding PASS) are chained alongside mandate decisions, settlement, and delivery.
-- Audit-head anchor: the head above is anchored in token 1828's registry metadata (`audit_head_v1`, hex text) — https://testnet.ccdscan.io/transactions?dhash=3c7c1191084aa5a52cd73f5b97eab97a2b22ec710493750e44736eb44905ef4d — read-back via `get_metadata` matches the recomputed head from `evidence/audit-log.json` (2026-12-08 08:57 JST).
-- Balances: buyer 19,995 → 19,994 (−1), seller 19,855.108105 → 19,856.108105 (+1), facilitator 19,966.286588 → 19,959.448157 (−6.838431 sponsored energy).
+- Settlement (1 CCD, sponsored): https://testnet.ccdscan.io/transactions?dhash=60cadb9bfa22e1138689065b3544af88afd40e2b5678f17c3591da3035519f36
+- Badge gate all PASS (incl. network binding); bogus token 999999 refused; premium 3 CCD → NEEDS_APPROVAL; audit chain 7 entries verify=PASS (head 575ff926…d5f) — gate outcomes (seller PASS, bogus-token refusal, network-binding PASS) are chained alongside mandate decisions, settlement, and delivery.
+- Audit-head anchor: the head above is anchored in token 1828's registry metadata (`audit_head_v1`, hex text) — https://testnet.ccdscan.io/transactions?dhash=2bbc1d35d5d230f32043beb38224210298323d3e6a16e36b8143ea7864d596b5 — read-back via `get_metadata` matches the recomputed head from `evidence/audit-log.json` (2026-12-09 05:31 JST).
+- Balances: buyer 19,994 → 19,993 (−1), seller 19,832.426674 → 19,833.426674 (+1), facilitator 19,959.448157 → 19,952.556623 (−6.891534 sponsored energy).
 - Demo wall-clock: the printed flow (badge-gate → balances-after) completes in ~18s once running.
+- Previous reproduced run (2026-12-08 08:55 JST): settlement https://testnet.ccdscan.io/transactions?dhash=9132343a05a5bc77256c47bdaae4acdb906e45df43346a808c811926f16cb9ff (audit chain 7 entries, head ecf48eb5…d1a, anchor 3c7c1191…ef4d).
 - Previous reproduced run (2026-12-07 21:58 JST): settlement https://testnet.ccdscan.io/transactions?dhash=5b6fc2ba9443d30dc1ca3ad79649e9619ab1ff4287bbf571f0bb3aa482879737 (audit chain 7 entries, head 3abe89ee…feb3, anchor c1787346…95d3).
 - Earlier reproduced run (2026-12-07 16:55 JST): settlement https://testnet.ccdscan.io/transactions?dhash=cccdfafb2aeb7f951f2c08cba9e605c76fbe7e8a360c130368b271c2477b9ead (audit chain 4 entries, head b712348a…2555).
 - Earlier reproduced run: settlement (1 CCD, sponsored) https://testnet.ccdscan.io/transactions?dhash=505a1e6f9d723b7424f4481fc2be66863347877856d84dd5599763216a67dfa5 (cited as the second reproduced-run link in docs/SUBMISSION.md).
